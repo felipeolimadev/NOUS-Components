@@ -1,3 +1,3 @@
 plugins { alias(libs.plugins.android.application); alias(libs.plugins.kotlin.compose) }
 android { namespace="com.felipeserver.nous.sample"; compileSdk=37; defaultConfig { applicationId="com.felipeserver.nous.sample"; minSdk=29; targetSdk=37; versionCode=1; versionName="1.0" }; buildFeatures { compose=true }; compileOptions { sourceCompatibility=JavaVersion.VERSION_11; targetCompatibility=JavaVersion.VERSION_11 } }
-dependencies { implementation(project(":designsystem")); implementation(platform(libs.androidx.compose.bom)); implementation(libs.androidx.compose.ui); implementation(libs.androidx.compose.material3); implementation(libs.androidx.activity.compose) }
+dependencies { implementation(project(":designsystem")); implementation(platform(libs.androidx.compose.bom)); implementation(libs.androidx.compose.ui); implementation(libs.androidx.compose.ui.tooling.preview); implementation(libs.androidx.compose.material3); implementation(libs.androidx.activity.compose) }
