@@ -25,3 +25,16 @@ Este workspace é o projeto Android independente da biblioteca de componentes do
 - Respeite as regras da máquina para builds Android. O fluxo anterior usa a VM Android para builds Gradle completos e as ferramentas Compose Preview ou Android CLI para validação visual local. Configure um clone próprio de `NOUS-Components` na VM e confirme o SHA antes de montar artefatos. O caminho do clone e as credenciais do projeto anterior são referências operacionais.
 - Um exemplo de consumo deve compilar usando a API pública. Valide o artefato de biblioteca e a resolução das dependências fora do NOUSReadItLater. Um app de demonstração pode ser usado para verificar a integração, sem acoplar a biblioteca ao demo.
 - Responda em português brasileiro. Cite os SHAs, o remoto privado, os comandos e resultados de verificação, a localização das evidências e o que ficou pendente.
+
+## Cadastro e documentação de componentes
+
+Sempre que um componente for adicionado, alterado ou removido em `:designsystem`, execute todas as etapas abaixo antes de considerar a rodada concluída:
+
+1. Adicione o componente em `:designsystem` preservando o namespace `com.felipeserver.nous.designsystem`, nomes, assinaturas, defaults e escopos dos slots.
+2. Crie um fixture independente em `:sample` usando **somente a API pública**, com dados demonstrativos e rótulos genéricos.
+3. Documente tokens e casos claro/escuro, selecionado/repouso, fonte ampliada e redução de transparência quando aplicável.
+4. Atualize o `README.md` com o componente, sua assinatura pública, estados recomendados e exemplo de uso.
+5. Atualize a [wiki do GitHub](https://github.com/felipeolimadev/NOUS-Components/wiki) catalogando o componente e como usá-lo.
+6. Revalide após mudanças na BOM ou no Material 3.
+7. Registre um commit por rodada coerente e envie ao remoto privado. Nunca misture alterações alheias, credenciais, configurações de máquina, keystores, binários de build ou dados pessoais.
+
