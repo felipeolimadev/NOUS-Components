@@ -1,0 +1,27 @@
+# AGENTS.md — NOUS Components
+
+## Missão e ponto de partida
+
+Este workspace é o projeto Android independente da biblioteca de componentes do NOUS. Leia [Design.md](Design.md), [HANDOFF.md](docs/HANDOFF.md), [PROMPT-AGENTE.md](docs/PROMPT-AGENTE.md) e [o índice de referências](docs/referencias/README.md) antes de implementar. A prioridade é manter a aparência aprovada e disponibilizar uma API Compose reutilizável em outros projetos.
+
+## Workspace e controle de versão
+
+- Trabalhe em `C:/Users/Felipe CPD/AndroidStudioProjects/NOUS-Components`. Confira o caminho, o estado dos arquivos, o topo Git e o remoto antes de editar. Se Git resolver para um diretório pai, inicialize o repositório dentro do destino.
+- Na primeira rodada de implementação, inicialize Git na branch `main`, caso ainda não exista. Verifique a conta GitHub autenticada e crie um repositório **privado** chamado `NOUS-Components`. Antes de criar, verifique se já existe no proprietário autorizado. Reutilize somente o repositório privado correto. Confira `origin` e a visibilidade pelo GitHub. Se o nome já corresponder a outro projeto ou a um repositório público, resolva a colisão antes de enviar.
+- Use somente o remoto próprio deste projeto. O repositório `NOUSReadItLater` é a fonte da migração e possui histórico próprio. Alterações de adoção no app de origem exigem escopo separado.
+- Faça **um commit ao final de cada rodada coerente**, após verificar o que ela entrega. Uma rodada é um conjunto de alterações que pode ser revisado e usado como unidade, não cada edição de arquivo. Se houver mudanças de terceiros ou conteúdo previamente staged, preserve-os. Use caminhos explícitos e confira `git diff --cached --check` e o conteúdo staged antes do commit. Envie os commits verificados ao remoto privado e confirme a referência publicada.
+- Examine o primeiro commit para evitar incluir `local.properties`, configurações de máquina, caches, APKs, AARs, chaves, credenciais ou dados pessoais. Os PNGs de referência deste pacote devem passar pela revisão de procedência descrita no handoff antes de integrar o histórico.
+- Quando um bloqueio impedir concluir uma rodada, informe o estado real, o último commit publicável e a etapa pendente. Não altere a visibilidade do GitHub nem faça push forçado para contornar uma falha.
+
+## Design e API
+
+- Preserve nomes, pacote, assinaturas, defaults, escopos dos slots e comportamento da base indicada no handoff. Documente alterações deliberadas e trate mudanças de API separadamente.
+- Use o código Kotlin como fonte dos valores. A documentação apresenta os papéis dos tokens, as regras de composição, as variantes e os estados. A biblioteca usa Material 3, e as referências históricas registram alternativas que já foram discutidas.
+- Deixe com o consumidor os rótulos, o estado das telas, o encadeamento dos callbacks, a navegação e a persistência. Mantenha a implementação principal livre dos símbolos do app de origem.
+- Consulte as skills aplicáveis do ambiente antes de trabalhar em Android, Compose e design. Ao alterar UI, renderize e inspecione os previews reais. Compare em configurações equivalentes e registre limitações do renderer e evidências no aparelho quando houver.
+
+## Builds e comunicação
+
+- Respeite as regras da máquina para builds Android. O fluxo anterior usa a VM Android para builds Gradle completos e as ferramentas Compose Preview ou Android CLI para validação visual local. Configure um clone próprio de `NOUS-Components` na VM e confirme o SHA antes de montar artefatos. O caminho do clone e as credenciais do projeto anterior são referências operacionais.
+- Um exemplo de consumo deve compilar usando a API pública. Valide o artefato de biblioteca e a resolução das dependências fora do NOUSReadItLater. Um app de demonstração pode ser usado para verificar a integração, sem acoplar a biblioteca ao demo.
+- Responda em português brasileiro. Cite os SHAs, o remoto privado, os comandos e resultados de verificação, a localização das evidências e o que ficou pendente.
