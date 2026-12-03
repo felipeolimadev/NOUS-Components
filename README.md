@@ -8,8 +8,8 @@ O destino é a fonte de manutenção da biblioteca extraída, com código, docum
 
 | Módulo | Responsabilidade |
 |--------|------------------|
-| `:designsystem` | API pública `com.felipeserver.nous.designsystem` — tema, cores, quatro famílias de componentes e `LocalReduceTransparency`. |
-| `:sample` | App independente que usa **somente a API pública** e demonstra tema, menu, opção, card e botão. |
+| `:designsystem` | API pública `com.felipeserver.nous.designsystem` — tema, cores, cinco famílias de componentes (incluindo `NousToolbarActionGroup`), `LocalReduceTransparency` e engine óptico opcional (Glasmio via `LocalNousToolbarOpticalEngine`). |
+| `:sample` | App independente que usa **somente a API pública** e demonstra tema, menu, opção, card, botão e grupo de ações da barra de ferramentas. |
 
 ## Componentes públicos
 
@@ -118,6 +118,68 @@ fun NousPrimaryButton(
 - Cores desabilitadas, cantos, feedback e espaçamento internos seguem o Material 3 efetivamente resolvido.
 - Consumidor fornece texto, ícone ou indicador de progresso; liga `enabled` à validade ou processamento.
 
+### 8. NousToolbarActionGroup
+
+Grupo de ações em cápsula horizontal de vidro com superfície óptica compartilhada. Não é uma coleção de botões individuais: a superfície de vidro é contínua, sem divisórias internas por padrão, e cada ação ocupa uma fatia igual da cápsula.
+
+```kotlin
+@Composable
+fun NousToolbarActionGroup(
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    actions: List<NousToolbarAction>,
+    selectedIndex: Int = -1,
+    contentDescription: String? = null,
+)
+
+data class NousToolbarAction(
+    val onClick: () -> Unit,
+    val contentDescription: String? = null,
+    val enabled: Boolean = true,
+    val content: @Composable (Modifier, Boolean) -> Unit,
+)
+```
+
+- Altura padrão: 44 dp. Área de toque por ação: mínimo 48×48 dp. Ícones: 20–22 dp.
+- Formato: cápsula (canto = 22 dp).
+- Largura adaptativa à quantidade de ações.
+- `selectedIndex` aplica destaque cromático (`NousColors.OliveSoft`) na ação selecionada.
+- Quando `enabled = false`, todas as ações ficam desabilitadas com opacidade reduzida.
+- Usa Material 3 como fallback. Consumidores podem injetar um engine óptico (Glasmio) via `LocalNousToolbarOpticalEngine` para efeitos de backdrop sampling, refração e difusão, sem expor símbolos do Glasmio na API pública.
+
+Exemplo de uso:
+
+```kotlin
+var selected by remember { mutableIntStateOf(-1) }
+NousToolbarActionGroup(
+    actions = listOf(
+        NousToolbarAction(
+            onClick = { selected = 0 },
+            contentDescription = "Início",
+        ) { modifier, enabled ->
+            Icon(
+                imageVector = Icons.Default.Home,
+                contentDescription = null,
+                modifier = modifier,
+                tint = if (enabled) MaterialTheme.colorScheme.onSurface else Color.Unspecified,
+            )
+        },
+        NousToolbarAction(
+            onClick = { selected = 1 },
+            contentDescription = "Buscar",
+        ) { modifier, enabled ->
+            Icon(
+                imageVector = Icons.Default.Search,
+                contentDescription = null,
+                modifier = modifier,
+                tint = if (enabled) MaterialTheme.colorScheme.onSurface else Color.Unspecified,
+            )
+        },
+    ),
+    selectedIndex = selected,
+)
+```
+
 ## Instalação e uso em outro projeto
 
 Adicione `:designsystem` como dependência de projeto no módulo do consumidor:
@@ -165,6 +227,17 @@ O consumidor mantém rótulos, estado das telas, encadeamento de callbacks, nave
 | `NousOptionSurface` | Selecionada/não selecionada, padrão/compacta, nos dois temas. |
 | `NousCard` | Largura restrita pelo pai, conteúdo curto e longo, padding do consumidor, fonte ampliada. |
 | `NousPrimaryButton` | Habilitado/desabilitado, slot com texto, composição com ícone/indicador, callback somente quando habilitado. |
+| `NousToolbarActionGroup` | 1/2/3/4 ações, claro/escuro, selecionado/repouso, desabilitado, fundo complexo, redução de transparência, RTL. |
+
+## Licenças de terceiros
+
+O módulo `:designsystem` depende do [Glasmio](https://github.com/NEORUAA/Glasmio) (Apache License 2.0) para efeitos ópticos de Liquid Glass.
+
+| Dependência | Versão | Licença | Atribuição |
+|-------------|--------|---------|------------|
+| Glasmio (`io.github.neoruaa.glasmio:glasmio-core`) | 0.1.4 | Apache 2.0 | [LICENSE](https://github.com/NEORUAA/Glasmio/blob/main/LICENSE) — preservar avisos de copyright e licença; concessão expressa de patentes pelos contribuidores. |
+
+O consumidor não precisa adicionar o Glísimo separadamente; ele é fornecido transitivamente via `:designsystem` (dependência `implementation`, não exposta na API pública).
 
 ## Documentação relacionada
 
