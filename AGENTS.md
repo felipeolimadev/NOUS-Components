@@ -38,3 +38,10 @@ Sempre que um componente for adicionado, alterado ou removido em `:designsystem`
 6. Revalide após mudanças na BOM ou no Material 3.
 7. Registre um commit por rodada coerente e envie ao remoto privado. Nunca misture alterações alheias, credenciais, configurações de máquina, keystores, binários de build ou dados pessoais.
 
+## Atualização e publicação da wiki
+
+1. **Sincronize o clone da wiki.** A wiki tem histórico próprio. Em um diretório separado do projeto, execute `git clone https://github.com/felipeolimadev/NOUS-Components.wiki.git`. Se já tiver o clone, confira `git remote get-url origin` e `git status -sb`, preserve edições locais e atualize a branch de publicação com `git pull --ff-only`. Confira a branch com `git ls-remote --symref origin HEAD` (atualmente `master`).
+2. **Escreva toda a wiki em inglês.** Isso inclui nomes de páginas, títulos, navegação, tabelas, comentários de código e rótulos dos exemplos. Preserve os identificadores públicos Kotlin. Use `Home.md` como índice e ajuste os links que apontam para páginas criadas, renomeadas ou removidas.
+3. **Confira o conteúdo contra a revisão documentada.** Verifique assinaturas, defaults, slots e comportamento no Kotlin. Inclua um exemplo com a API pública e os estados e aspectos de acessibilidade aplicáveis. Se a mudança afetar dependências ou licenças, confira as declarações Gradle e as licenças upstream e atualize `Dependencies-and-Licenses.md` e, quando pertinente, `Third-Party-Notices.md`.
+4. **Revise antes do commit.** Confira os destinos dos links internos, inclusive os da Home, e a formatação dos exemplos. No clone da wiki, use `git add -- <arquivos da rodada>`, revise `git diff --cached` e execute `git diff --cached --check`. Faça um commit por atualização coerente.
+5. **Publique e verifique.** Na branch de publicação, execute `git push origin HEAD:master` (substitua `master` se o HEAD remoto indicar outra branch). Compare `git rev-parse HEAD` com o SHA de `git ls-remote origin refs/heads/master` para a mesma branch. Confira a Home e as páginas alteradas no GitHub. Informe o SHA da wiki e os links publicados. Se o push falhar, informe o commit local e a pendência.
