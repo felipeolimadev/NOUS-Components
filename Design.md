@@ -95,6 +95,20 @@ Os estilos restantes seguem os defaults de `Typography`. Preferências de fonte 
 - `ButtonDefaults.buttonColors` personaliza o fundo para `NousColors.Olive` e o conteúdo para `MaterialTheme.colorScheme.onPrimary`. As cores desabilitadas, cantos, feedback e espaçamento internos seguem o Material 3 efetivamente resolvido pela versão da base. Evite inferir medidas a partir de um único PNG ou codificar um valor que o wrapper não define.
 - Os fluxos de origem definem tamanhos diferentes. O consumidor fornece texto, ícone ou indicador de progresso e liga o estado `enabled` à validade ou ao processamento. A biblioteca fornece o botão e sua semântica Material. Teste estado habilitado, desabilitado, clique e conteúdo composto.
 
+### Grupo de ações da toolbar (NousToolbarActionGroup)
+
+- Primitiva óptica compartilhada (Liquid Glass via Glasmio) com fallback Material 3 `Surface` + `RoundedCornerShape(22.dp)` para cápsula de 44 dp de altura.
+- `NousToolbarActionGroup(modifier, enabled, actions, selectedIndex, contentDescription, opticalEngine)` — ações variáveis via `List<NousToolbarAction>`, cada uma com `onClick`, `contentDescription`, `enabled` e slot de conteúdo `@Composable (Modifier, Boolean) -> Unit`.
+- `NousToolbarAction` é uma data class pública; não expor símbolos internos do Glasmio ao consumidor.
+- `NousToolbarOpticalEngine` (sealed interface) + `LocalNousToolbarOpticalEngine` (CompositionLocal) permitem injeção de engine óptico; `object Fallback` é o fallback quando o Glasmio não está disponível.
+- Altura padrão da cápsula: 44 dp. Área interativa mínima por ação: 48 × 48 dp (acessibilidade Android). Ícones: 20–22 dp. Largura se adapta à quantidade de ações; sem dimensões fixas.
+- Formato: cápsula. Material: Liquid Glass Regular. Diffusion padrão: 0.5f. Divisórias internas: nenhuma por padrão. Alinhamento: centralizado. Cor padrão: token semântico de conteúdo.
+- Estados: `enabled` / `disabled` por ação, `selectedIndex` para destaque visual, feedback individual por toque, highlight localizado, animações de pressão/liberação via engine óptico.
+- Acessibilidade: `contentDescription` por ação, semântica para leitores de tela, navegação por teclado/foco, suporte a redução de transparência e redução de movimento, layout RTL.
+- Tema: herda automaticamente do `NousTheme` do consumidor. Não codifica cores específicas do app.
+- Backdrop: requer superfície atrás da cápsula para refração/blur; fallback coerente em dispositivos sem suporte a shaders.
+- minSdk 31 (requisito do Glasmio `glasmio-core:0.1.4`).
+
 ## Como compor nos seus projetos
 
 | Situação | Componente e composição | Responsabilidade do app |
@@ -103,6 +117,7 @@ Os estilos restantes seguem os defaults de `Typography`. Preferências de fonte 
 | Exibir alternativas de estilo | `NousOptionSurface` dentro da organização da tela. Use a variante padrão nos controles maiores e a compacta quando a composição exigir | Organizar as opções, manter seleção consistente, dar contexto ao grupo e definir as dimensões dos itens |
 | Agrupar controles relacionados | `NousCard` com uma coluna que fornece título, conteúdo e padding | Organizar a hierarquia e permitir que o conteúdo cresça com texto e fonte maior |
 | Executar a ação principal | `NousPrimaryButton` com texto, ou texto combinado com ícone/indicador no slot de linha | Definir disponibilidade e estado pendente, manter o rótulo compreensível e encaminhar o callback à ação efetiva |
+| Agrupar ações de toolbar | `NousToolbarActionGroup` com cápsula de Liquid Glass contendo `NousToolbarAction` itens | Fornecer ícones, rótulos de acessibilidade, callbacks e estado enabled/disabled por ação |
 
 Confira estes detalhes ao adaptar:
 
@@ -119,5 +134,6 @@ Confira estes detalhes ao adaptar:
 | Opção | [Tipografia do leitor](docs/referencias/previews/ReaderTypographyOptionsPreview_0.png) e [presets em Ajustes](docs/referencias/previews/SettingsGlasmioPreview_0.png) | Padrão e compacta, ambas selecionadas e em repouso, nos dois temas. Verifique largura estreita e fonte ampliada |
 | Card | [Ajustes no claro](docs/referencias/previews/SettingsReduceTransparencyLightPreview_0.png) e [Ajustes no escuro](docs/referencias/previews/SettingsReduceTransparencyDarkPreview_0.png) | Largura restrita pelo pai, conteúdo curto e longo, padding fornecido pelo consumidor e rótulos com fonte ampliada |
 | Botão | [Adicionar link](docs/referencias/previews/ManualLinkSheetLightPreview_0.png) e [tentar novamente](docs/referencias/previews/ShareOverlayRetryPreview_0.png) | Habilitado, desabilitado e conteúdo composto. Confira `onPrimary` nos dois temas e o encaminhamento do clique |
+| Grupo de ações da toolbar | Previews próprios em `designsystem/src/main/java/com/felipeserver/nous/designsystem/NousToolbarActionGroupPreviews.kt` | 1–4 ações, claro/escuro, selecionado, desabilitado, fundo complexo, redução de transparência, RTL |
 
 Os nove previews originais comparáveis ficaram idênticos pixel a pixel à linha de base aprovada após a extração dentro do app. Os dois PNGs de popup tiveram inspeção visual, e a Android CLI omitiu os itens do popup na árvore exportada. A matriz acima descreve verificações a executar no projeto independente. Ao comparar pixels, mantenha conteúdo, tema, densidade, dimensões e configuração de render equivalentes. Registre resultados de preview e de interação em aparelho separadamente.
