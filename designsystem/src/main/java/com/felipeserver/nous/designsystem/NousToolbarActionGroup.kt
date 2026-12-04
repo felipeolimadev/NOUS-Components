@@ -113,6 +113,7 @@ fun NousToolbarActionGroup(
                         isSelected = index == selectedIndex,
                         enabled = enabled && action.enabled,
                         onClick = action.onClick,
+                        modifier = Modifier.weight(1f),
                     )
                 }
             }
@@ -142,13 +143,14 @@ private fun renderToolbarAction(
     isSelected: Boolean,
     enabled: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
 
     val selectedColor = if (isSelected) NousColors.OliveSoft else Color.Transparent
 
     androidx.compose.foundation.layout.Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .background(color = selectedColor, shape = RoundedCornerShape(22.dp))
             .clickable(
