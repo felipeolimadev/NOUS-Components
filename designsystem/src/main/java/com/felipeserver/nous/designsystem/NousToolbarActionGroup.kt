@@ -1,15 +1,15 @@
 package com.felipeserver.nous.designsystem
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -17,19 +17,12 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.felipeserver.nous.designsystem.NousColors
 
 /**
- * Engine óptico para renderização de efeitos de vidro (Liquid Glass) em [NousToolbarActionGroup].
- *
- * A biblioteca oferece uma implementação padrão baseada em Material 3 como fallback.
- * Consumidores que desejam usar o motor Glasmio podem fornecer uma implementação
- * deste engine via [LocalNousToolbarOpticalEngine], sem expor símbolos do Glasmio
- * na API pública da biblioteca.
+ * Tipo mantido por compatibilidade. Configure a aparência com [NousGlassOverride].
  */
 sealed interface NousToolbarOpticalEngine {
     /**
@@ -40,12 +33,7 @@ sealed interface NousToolbarOpticalEngine {
 }
 
 /**
- * CompositionLocal que permite injetar um [NousToolbarOpticalEngine] para renderização
- * de efeitos ópticos (backdrop sampling, refração, difusão, highlights dependentes
- * da geometria, etc.).
- *
- * O consumidor pode fornecer uma implementação baseada em Glasmio aqui.
- * Quando não fornecido, [NousToolbarOpticalEngine.Fallback] é usado.
+ * Valor mantido por compatibilidade com a assinatura original.
  */
 val LocalNousToolbarOpticalEngine = staticCompositionLocalOf<NousToolbarOpticalEngine> {
     NousToolbarOpticalEngine.Fallback
@@ -58,8 +46,8 @@ val LocalNousToolbarOpticalEngine = staticCompositionLocalOf<NousToolbarOpticalE
  * Não é uma coleção de botões individuais: a superfície de vidro é contínua,
  * sem divisórias internas por padrão, e cada ação ocupa uma fatia igual da cápsula.
  *
- * Altura padrão: 44 dp. Área de toque por ação: mínimo 48×48 dp. Ícones: 20–22 dp.
- * Formato: cápsula (canto = metade da altura).
+ * A barra reserva 48 dp de altura e 48 dp de largura por ação quando o espaço permite.
+ * Ícones recomendados: 20–22 dp. A cápsula usa um raio de 22 dp.
  *
  * @param modifier Modificador encaminhado à raiz do componente.
  * @param enabled Quando falso, todas as ações ficam desabilitadas e o grupo recebe
@@ -69,10 +57,11 @@ val LocalNousToolbarOpticalEngine = staticCompositionLocalOf<NousToolbarOpticalE
  * @param selectedIndex Índice da ação atualmente selecionada (opcional). Quando
  *   informado, aquela ação recebe destaque cromático de seleção.
  * @param contentDescription Descrição de acessibilidade para o grupo inteiro.
- * @param opticalEngine Engine óptico para efeitos de vidro. Quando não informado,
- *   usa o [NousToolbarOpticalEngine.Fallback] (Material 3 sem shaders).
+ * @param opticalEngine Argumento mantido por compatibilidade. Para desativar o vidro,
+ *   use a sobrecarga com `glass = NousGlassOverride(enabled = false)`.
  */
 @Composable
+@Suppress("UNUSED_PARAMETER")
 fun NousToolbarActionGroup(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -80,13 +69,25 @@ fun NousToolbarActionGroup(
     selectedIndex: Int = -1,
     contentDescription: String? = null,
     opticalEngine: NousToolbarOpticalEngine = LocalNousToolbarOpticalEngine.current,
+) = NousToolbarActionGroup(modifier, enabled, actions, selectedIndex, contentDescription, NousGlassOverride())
+
+@Composable
+fun NousToolbarActionGroup(
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    actions: List<NousToolbarAction>,
+    selectedIndex: Int = -1,
+    contentDescription: String? = null,
+    glass: NousGlassOverride,
 ) {
-    val layoutDirection = LocalLayoutDirection.current
     val interactionSource = remember { MutableInteractionSource() }
     val resolvedContentDescription = contentDescription
+    val shape = RoundedCornerShape(22.dp)
+    val optical = nousGlassModifier(shape, glass, enabledByDefault = true)
 
     Surface(
         modifier = modifier
+            .then(optical ?: Modifier)
             .clickable(
                 interactionSource = interactionSource,
                 enabled = enabled,
@@ -96,14 +97,14 @@ fun NousToolbarActionGroup(
             .semantics {
                 this.contentDescription = resolvedContentDescription ?: ""
             },
-        color = NousColors.Surface,
-        shape = RoundedCornerShape(22.dp),
+        color = if (optical == null) NousColors.Surface else Color.Transparent,
+        contentColor = NousColors.Ink,
+        shape = shape,
+        border = BorderStroke(1.dp, NousColors.Border),
         content = {
             Row(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .wrapContentHeight()
-                    .wrapContentWidth(),
+                    .sizeIn(minHeight = 48.dp, minWidth = (48 * actions.size).dp),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -151,7 +152,7 @@ private fun renderToolbarAction(
 
     androidx.compose.foundation.layout.Box(
         modifier = modifier
-            .fillMaxSize()
+            .sizeIn(minHeight = 48.dp, minWidth = 48.dp)
             .background(color = selectedColor, shape = RoundedCornerShape(22.dp))
             .clickable(
                 interactionSource = interactionSource,
@@ -161,10 +162,10 @@ private fun renderToolbarAction(
             .semantics {
                 this.contentDescription = action.contentDescription ?: ""
             },
+        contentAlignment = Alignment.Center,
     ) {
         action.content(
             Modifier
-                .fillMaxSize()
                 .wrapContentHeight()
                 .wrapContentWidth(),
             enabled,

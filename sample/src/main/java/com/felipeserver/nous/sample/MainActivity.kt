@@ -12,7 +12,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.felipeserver.nous.designsystem.*
 
-class MainActivity : ComponentActivity() { override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); setContent { Demo() } } }
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent { GlassGallery() }
+    }
+}
 
 @Composable fun Demo() {
     var dark by remember { mutableStateOf(false) }; var reduced by remember { mutableStateOf(false) }; var expanded by remember { mutableStateOf(false) }; var selected by remember { mutableIntStateOf(0) }; var toolbarSelected by remember { mutableIntStateOf(-1) }

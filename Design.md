@@ -34,9 +34,9 @@ As cores abaixo são RGB hexadecimal e, quando indicado, alpha do token original
 | `Border` | `#DFDDD4` | `#484D43` | Bordas neutras e `outline` |
 | `Offline` | `#536B53` | `#B5CBAF` | Tom de estado offline exposto ao consumidor |
 | `OfflineSoft` | `#E5EBE1` | `#354238` | Fundo de estado offline |
-| `GlassVeil` | `#FBF9F4` / 0,68 | `#1E211C` / 0,58 | Véu padrão. O menu substitui seu alpha |
-| `GlassVeilDense` | `#FBF9F4` / 0,88 | `#1E211C` / 0,80 | Véu denso. O menu opaco substitui seu alpha |
-| `GlassHighlightTop` | `#FFFFFF` / 0,88 | `#FFFFFF` / 0,22 | Realce superior. A borda do menu substitui seu alpha |
+| `GlassVeil` | `#FBF9F4` / 0,68 | `#32372F` / 0,58 | Véu padrão. O menu substitui seu alpha |
+| `GlassVeilDense` | `#FBF9F4` / 0,88 | `#32372F` / 0,80 | Véu denso. O menu opaco substitui seu alpha |
+| `GlassHighlightTop` | `#FFFFFF` / 0,88 | `#FFFFFF` / 0,22 | Realce superior dispon?vel ao consumidor |
 | `GlassHighlightBottom` | `#DFDDD4` / 0,78 | `#484D43` / 0,78 | Realce inferior |
 | `GlassInnerTop` | `#FFFFFF` / 0,45 | `#FFFFFF` / 0,10 | Realce interno superior |
 | `GlassShadow` | `#000000` / 0,08 | `#000000` / 0,30 | Cor de sombra de vidro exposta ao consumidor |
@@ -45,7 +45,7 @@ As cores abaixo são RGB hexadecimal e, quando indicado, alpha do token original
 
 `NousTheme` seleciona a paleta e instala `MaterialTheme`. `NousColors` acessa a paleta por `CompositionLocal` com fallback claro. Para obter um tema coerente, envolva o consumo em `NousTheme` e deixe o sistema escolher ou passe `darkTheme` explicitamente. O mapeamento Material é `primary = Olive`, `onPrimary = Surface` no claro e `#252922` no escuro, `secondary = Clay`, `background = Canvas`, `onBackground = Ink`, `surface = Surface`, `onSurface = Ink`, `surfaceVariant = Muted`, `onSurfaceVariant = Secondary` e `outline = Border`. Os demais papéis seguem os esquemas Material usados pela base.
 
-`LocalReduceTransparency` tem default `false` e é fornecido separadamente pelo consumidor, com `CompositionLocalProvider`. Ele afeta o menu da biblioteca e pode ser lido por superfícies do app. A preferência, sua persistência e a configuração do motor Glasmio permanecem em quem consome a biblioteca.
+`NousGlassStyle` define a base do tema: v?u 0,92, difus?o 0,50 e refra??o 0,15. O menu usa v?u 0,96 e refra??o zero. `NousGlassOverride` ajusta campos por inst?ncia. `LocalReduceTransparency` tem default `false`; quando ativo, for?a a alternativa opaca sem amostragem, difus?o nem refra??o. O consumidor controla a prefer?ncia e sua persist?ncia.
 
 ### Tipografia
 
@@ -70,9 +70,9 @@ Os estilos restantes seguem os defaults de `Typography`. Preferências de fonte 
 
 ### Menu suspenso
 
-- Primitiva Material 3 `DropdownMenu`. Cantos arredondados de 16 dp, borda de 1 dp e sombra de 6 dp. A borda usa `GlassHighlightTop.copy(alpha = 0.72f)`.
+- `DropdownMenu` do Material 3 com cantos de 16 dp, contorno tonal `Border` de 1 dp e sombra de 6 dp.
 - Fundo padrão em `GlassVeil.copy(alpha = 0.92f)`. Com redução de transparência, `GlassVeilDense.copy(alpha = 1f)`. `copy(alpha = ...)` **substitui** o alpha original. Nos dois temas, os tokens do véu normal e denso compartilham o RGB base dentro do mesmo tema.
-- O valor de `expanded` é controlado pelo consumidor. O popup recebe `onDismissRequest` e entrega o slot `ColumnScope` ao Material. O app decide como abrir, fechar e reagir à seleção de um item. O menu usa composição de cor translúcida, com o mecanismo de popup do Material.
+- O consumidor controla `expanded`, `onDismissRequest` e o slot `ColumnScope`. O popup Material amostra o fundo entre janelas quando estiver dentro de `NousGlassHost`. R?tulos usam `Ink`; para sele??o, use `OliveSoft` no preenchimento e `Olive` na marca.
 - Exemplo reutilizável deve colocar o acionador e o menu no mesmo contêiner de ancoragem. As opções, rótulos de acessibilidade, seleção e ordem de callbacks pertencem ao consumidor. Teste fechar por ação e por cancelamento e mostre menus expandidos nos dois estados de opacidade.
 
 ### Superfície de opção
@@ -97,17 +97,17 @@ Os estilos restantes seguem os defaults de `Typography`. Preferências de fonte 
 
 ### Grupo de ações da toolbar (NousToolbarActionGroup)
 
-- Primitiva óptica compartilhada (Liquid Glass via Glasmio) com fallback Material 3 `Surface` + `RoundedCornerShape(22.dp)` para cápsula de 44 dp de altura.
+- Primitiva óptica compartilhada com alternativa opaca em Material 3. A cápsula usa `RoundedCornerShape(22.dp)`.
 - `NousToolbarActionGroup(modifier, enabled, actions, selectedIndex, contentDescription, opticalEngine)` — ações variáveis via `List<NousToolbarAction>`, cada uma com `onClick`, `contentDescription`, `enabled` e slot de conteúdo `@Composable (Modifier, Boolean) -> Unit`.
 - `NousToolbarAction` é uma data class pública; não expor símbolos internos do Glasmio ao consumidor.
-- `NousToolbarOpticalEngine` (sealed interface) + `LocalNousToolbarOpticalEngine` (CompositionLocal) permitem injeção de engine óptico; `object Fallback` é o fallback quando o Glasmio não está disponível.
-- Altura padrão da cápsula: 44 dp. Área interativa mínima por ação: 48 × 48 dp (acessibilidade Android). Ícones: 20–22 dp. Largura se adapta à quantidade de ações; sem dimensões fixas.
+- A sobrecarga com `glass: NousGlassOverride` configura o efeito. O argumento `opticalEngine` permanece na assinatura anterior por compatibilidade.
+- A barra reserva ao menos 48 dp de altura e 48 dp de largura por ação quando o espaço permite. O consumidor fornece os ícones de 20–22 dp e pode restringir a largura do grupo.
 - Formato: cápsula. Material: Liquid Glass Regular. Diffusion padrão: 0.5f. Divisórias internas: nenhuma por padrão. Alinhamento: centralizado. Cor padrão: token semântico de conteúdo.
-- Estados: `enabled` / `disabled` por ação, `selectedIndex` para destaque visual, feedback individual por toque, highlight localizado, animações de pressão/liberação via engine óptico.
+- Estados: disponibilidade por a??o, `selectedIndex` para destaque `OliveSoft` e feedback de toque do Compose.
 - Acessibilidade: `contentDescription` por ação, semântica para leitores de tela, navegação por teclado/foco, suporte a redução de transparência e redução de movimento, layout RTL.
 - Tema: herda automaticamente do `NousTheme` do consumidor. Não codifica cores específicas do app.
 - Backdrop: requer superfície atrás da cápsula para refração/blur; fallback coerente em dispositivos sem suporte a shaders.
-- minSdk 31 (requisito do Glasmio `glasmio-core:0.1.4`).
+- minSdk 31. O caminho ?ptico com Glasmio est? dispon?vel a partir da API 33 e exige um fundo gravado; os demais casos usam a superf?cie opaca.
 
 ## Como compor nos seus projetos
 

@@ -1,29 +1,24 @@
 package com.felipeserver.nous.designsystem
 
-import androidx.compose.ui.test.ContentScale
-import androidx.compose.ui.test.createComposeRule
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.assertContentDescription
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
 class NousToolbarActionGroupTest {
 
     @get:Rule
-    val composeRule = createAndroidComposeRule<NousToolbarActionGroupTest>()
+    val composeRule = createComposeRule()
 
     private var clickCount1 = 0
     private var clickCount2 = 0
-    private var clickCount3 = 0
 
     private fun resetClicks() {
         clickCount1 = 0
         clickCount2 = 0
-        clickCount3 = 0
     }
 
     @Test

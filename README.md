@@ -118,6 +118,37 @@ fun NousPrimaryButton(
 - Cores desabilitadas, cantos, feedback e espaçamento internos seguem o Material 3 efetivamente resolvido.
 - Consumidor fornece texto, ícone ou indicador de progresso; liga `enabled` à validade ou processamento.
 
+### Vidro fosco
+
+`NousTheme(darkTheme, glass: NousGlassStyle, content)` define o preset. `NousGlassHost(modifier, background, content)` grava o fundo e posiciona os controles por cima. Coloque os acionadores de menus em `content`.
+
+A toolbar usa v?u de 92%, difus?o 0,50 e refra??o 0,15. Menus usam v?u de 96% e refra??o zero, com a mesma difus?o. O contorno tonal tem 1 dp. Cards, op??es e bot?o principal ficam opacos por padr?o. As sobrecargas dos cinco componentes recebem `glass: NousGlassOverride` antes do slot de conte?do (na toolbar, ap?s `contentDescription`). Campos omitidos herdam os valores do componente.
+
+```kotlin
+NousTheme(glass = NousGlassStyle()) {
+    NousGlassHost(
+        background = { ArticleContent() },
+        content = {
+            Box {
+                TextButton(onClick = { expanded = true }) { Text("Mais a??es") }
+                NousDropdownMenu(
+                    expanded = expanded,
+                    onDismissRequest = { expanded = false },
+                    glass = NousGlassOverride(diffusion = 0.65f),
+                ) {
+                    DropdownMenuItem(
+                        text = { Text("Compartilhar") },
+                        onClick = { expanded = false },
+                    )
+                }
+            }
+        },
+    )
+}
+```
+
+Use `NousGlassOverride(enabled = false)` para for?ar a superf?cie s?lida ou `enabled = true` para ativar vidro em um componente opaco por padr?o. Android 12, aus?ncia de host, previews e `LocalReduceTransparency` usam a superf?cie opaca. Em fonte ampliada, mantenha os r?tulos leg?veis e verifique a rolagem do menu em uma janela de altura reduzida. Veja o exemplo compil?vel em `:sample`.
+
 ### 8. NousToolbarActionGroup
 
 Grupo de ações em cápsula horizontal de vidro com superfície óptica compartilhada. Não é uma coleção de botões individuais: a superfície de vidro é contínua, sem divisórias internas por padrão, e cada ação ocupa uma fatia igual da cápsula.
@@ -140,7 +171,7 @@ data class NousToolbarAction(
 )
 ```
 
-- Altura padrão: 44 dp. Área de toque por ação: mínimo 48×48 dp. Ícones: 20–22 dp.
+- A barra reserva ao menos 48 dp de altura e 48 dp de largura por ação quando o espaço permite. Use ícones de 20–22 dp.
 - Formato: cápsula (canto = 22 dp).
 - Largura adaptativa à quantidade de ações.
 - `selectedIndex` aplica destaque cromático (`NousColors.OliveSoft`) na ação selecionada.
@@ -235,7 +266,7 @@ O módulo `:designsystem` depende do [Glasmio](https://github.com/NEORUAA/Glasmi
 
 | Dependência | Versão | Licença | Atribuição |
 |-------------|--------|---------|------------|
-| Glasmio (`io.github.neoruaa.glasmio:glasmio-core`) | 0.1.4 | Apache 2.0 | [LICENSE](https://github.com/NEORUAA/Glasmio/blob/main/LICENSE) — preservar avisos de copyright e licença; concessão expressa de patentes pelos contribuidores. |
+| Glasmio (`io.github.neoruaa.glasmio:glasmio-glass`) | 0.1.4 | Apache 2.0 | [LICENSE](https://github.com/NEORUAA/Glasmio/blob/v0.1.4/LICENSE) — preservar avisos de copyright e licença; concessão expressa de patentes pelos contribuidores. |
 
 O consumidor não precisa adicionar o Glísimo separadamente; ele é fornecido transitivamente via `:designsystem` (dependência `implementation`, não exposta na API pública).
 
