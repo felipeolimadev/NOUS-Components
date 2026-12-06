@@ -2,6 +2,7 @@ package com.felipeserver.nous.designsystem
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -12,11 +13,16 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -80,23 +86,16 @@ fun NousToolbarActionGroup(
     contentDescription: String? = null,
     glass: NousGlassOverride,
 ) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val resolvedContentDescription = contentDescription
     val shape = RoundedCornerShape(22.dp)
     val optical = nousGlassModifier(shape, glass, enabledByDefault = true)
 
     Surface(
         modifier = modifier
             .then(optical ?: Modifier)
-            .clickable(
-                interactionSource = interactionSource,
-                enabled = enabled,
-                onClick = {},
-                onClickLabel = resolvedContentDescription ?: "Grupo de ações da barra de ferramentas",
-            )
-            .semantics {
-                this.contentDescription = resolvedContentDescription ?: ""
-            },
+            .then(
+                if (contentDescription == null) Modifier
+                else Modifier.semantics { this.contentDescription = contentDescription },
+            ),
         color = if (optical == null) NousColors.Surface else Color.Transparent,
         contentColor = NousColors.Ink,
         shape = shape,
@@ -154,6 +153,7 @@ private fun renderToolbarAction(
         modifier = modifier
             .sizeIn(minHeight = 48.dp, minWidth = 48.dp)
             .background(color = selectedColor, shape = RoundedCornerShape(22.dp))
+            .nousFocusOutline(RoundedCornerShape(22.dp))
             .clickable(
                 interactionSource = interactionSource,
                 enabled = enabled,
@@ -171,4 +171,11 @@ private fun renderToolbarAction(
             enabled,
         )
     }
+}
+
+@Composable
+internal fun Modifier.nousFocusOutline(shape: Shape): Modifier {
+    var focused by remember { mutableStateOf(false) }
+    return onFocusChanged { focused = it.isFocused }
+        .then(if (focused) Modifier.border(2.dp, NousColors.Olive, shape) else Modifier)
 }

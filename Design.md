@@ -109,6 +109,13 @@ Os estilos restantes seguem os defaults de `Typography`. Preferências de fonte 
 - Backdrop: requer superfície atrás da cápsula para refração/blur; fallback coerente em dispositivos sem suporte a shaders.
 - minSdk 31. O caminho ?ptico com Glasmio est? dispon?vel a partir da API 33 e exige um fundo gravado; os demais casos usam a superf?cie opaca.
 
+### Barra de navegação flutuante
+
+- A barra separa as abas do botão circular de busca. No estado expandido, as abas exibem ícone e rótulo. No compacto, exibem só o ícone e mantêm o nome para acessibilidade. Na busca, a cápsula esquerda vira um acionador para voltar às abas, e o campo ocupa a largura restante.
+- O ícone selecionado usa `Olive` com fundo transparente. As demais abas usam `Secondary`. Os controles reservam 48 dp para toque, e as abas rolam horizontalmente se a largura for insuficiente.
+- As cápsulas usam o vidro do tema, contorno `Border` e alternativa opaca `Surface`. O campo focado e as ações com foco de teclado usam contorno `Olive`. A redução de transparência prevalece sobre a configuração de vidro.
+- Alturas de referência: 64 dp expandida, 52 dp compacta e 56 dp em busca. Texto ampliado pode aumentar a altura. As transições seguem a escala de animação do sistema e `LocalNousReduceMotion`. Abrir a busca solicita foco e teclado. Fechar ou voltar às abas devolve o foco ao botão de busca.
+
 ## Como compor nos seus projetos
 
 | Situação | Componente e composição | Responsabilidade do app |

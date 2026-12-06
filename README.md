@@ -8,12 +8,16 @@ O destino é a fonte de manutenção da biblioteca extraída, com código, docum
 
 | Módulo | Responsabilidade |
 |--------|------------------|
-| `:designsystem` | API pública `com.felipeserver.nous.designsystem` — tema, cores, cinco famílias de componentes (incluindo `NousToolbarActionGroup`), `LocalReduceTransparency` e engine óptico opcional (Glasmio via `LocalNousToolbarOpticalEngine`). |
-| `:sample` | App independente que usa **somente a API pública** e demonstra tema, menu, opção, card, botão e grupo de ações da barra de ferramentas. |
+| `:designsystem` | API pública `com.felipeserver.nous.designsystem` — tema, cores, barras flutuantes e componentes de conteúdo, com vidro configurável por `NousGlassHost`. |
+| `:sample` | App independente que usa **somente a API pública**. Demonstra as barras sobre conteúdo rolável e os exemplos de vidro dos demais componentes. |
 
 ## Componentes públicos
 
 O pacote público é `com.felipeserver.nous.designsystem`. Todas as famílias abaixo permanecem sob o mesmo namespace e pacote.
+
+### Barra de navegação flutuante
+
+`NousFloatingNavigationBar` desenha as abas, o botão de busca e o campo expandido. A aba ativa usa o ícone selecionado e o token `Olive` sobre fundo transparente. O app fornece destinos e controla a compactação, a seleção e a busca. Confira as [assinaturas públicas e o exemplo com as duas barras no mesmo NousGlassHost](docs/FLOATING-NAVIGATION.md).
 
 ### 1. NousTheme
 

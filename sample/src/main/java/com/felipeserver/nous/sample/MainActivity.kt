@@ -2,10 +2,13 @@ package com.felipeserver.nous.sample
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
@@ -15,7 +18,12 @@ import com.felipeserver.nous.designsystem.*
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { GlassGallery() }
+        enableEdgeToEdge()
+        setContent {
+            var gallery by rememberSaveable { mutableStateOf(false) }
+            BackHandler(enabled = gallery) { gallery = false }
+            if (gallery) GlassGallery() else FloatingNavigationExample(onShowGlassGallery = { gallery = true })
+        }
     }
 }
 
