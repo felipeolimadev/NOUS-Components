@@ -1,0 +1,51 @@
+name: NOUS Components validation
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md', 'docs/**', 'Design.md']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: components-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Ensure Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! test -f "$ANDROID_HOME/platforms/android-37/android.jar" && ! test -f "$ANDROID_HOME/platforms/android-37.0/android.jar"; then
+            sdkmanager 'platforms;android-37' || sdkmanager 'platforms;android-37.0'
+          fi
+      - name: Validate components and compile sample
+        run: bash gradlew --build-cache --profile :designsystem:assembleRelease :designsystem:testDebugUnitTest :designsystem:lintDebug :sample:assembleDebug --stacktrace
+      - name: Upload library and validation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: components-validation
+          path: |
+            designsystem/build/outputs/aar/*.aar
+            designsystem/build/reports/
+            designsystem/build/test-results/
+            build/reports/profile/
+          if-no-files-found: warn
+          retention-days: 14
