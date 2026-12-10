@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   preflight:
-    uses: felipeolimadev/NOUS-Build-Infrastructure/.github/workflows/preflight.yml@5ad7f870d023ac2eca13feaaa70a3ab0e61f95e9
+    uses: ./.github/workflows/preflight.yml
   validate:
     needs: preflight
     if: needs.preflight.outputs.relevant == 'true'

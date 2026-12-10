@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   benchmark:
-    uses: felipeolimadev/NOUS-Build-Infrastructure/.github/workflows/library-benchmark.yml@5ad7f870d023ac2eca13feaaa70a3ab0e61f95e9
+    uses: ./.github/workflows/library-benchmark.yml
     with:
       tasks: ':designsystem:assembleRelease :designsystem:testDebugUnitTest :designsystem:lintDebug'
       repetitions: 5
