@@ -1,5 +1,8 @@
 name: NOUS library benchmarks
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build-benchmark.yml']
   workflow_dispatch:
 permissions:
   contents: read

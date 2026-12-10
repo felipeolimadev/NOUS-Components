@@ -49,7 +49,3 @@ Sempre que um componente for adicionado, alterado ou removido em `:designsystem`
 ## GitHub Actions APK artifacts
 
 When configuring Android CI, upload each distributable APK as a single raw `.apk` using `actions/upload-artifact@v7` with `archive: false`. Include run number and attempt in its filename. Fail on missing or ambiguous outputs. Keep reports and provenance as separate archived artifacts. Preserve signing, validation and applicable NOUS remote dependency rules. Do not create public releases to deliver CI APKs.
-
-## Manual CI policy
-
-Only Design-System-NOUS runs CI automatically on commits. NOUS-Components validation and benchmarks are manual (`workflow_dispatch`) only. Do not start CI for routine commits or upstream publication.
