@@ -1,3 +1,5 @@
+> **Registro histórico da biblioteca legada.** Não executar como plano de migração vigente; consulte o AGENTS.md e o Design System oficial.
+
 # Prompt — Agente do NOUSReadItLater: consumir Glimismo via biblioteca :designsystem
 
 ## Objetivo

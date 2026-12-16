@@ -1,3 +1,5 @@
+> **Registro histórico da biblioteca legada.** Não executar como plano de migração vigente; consulte o AGENTS.md e o Design System oficial.
+
 # Prompt executável — NOUS-COMPONENTS-001
 
 Copie o bloco abaixo para o agente responsável pela implementação. Os documentos que ele referencia já estão no workspace de destino.

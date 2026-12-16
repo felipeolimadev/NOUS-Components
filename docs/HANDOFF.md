@@ -1,3 +1,5 @@
+> **Registro histórico da biblioteca legada.** Não executar como plano de migração vigente; consulte o AGENTS.md e o Design System oficial.
+
 # Handoff — NOUS Components
 
 ## Entrega e decisão de design

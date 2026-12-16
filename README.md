@@ -1,3 +1,5 @@
+> **LEGADO — referência histórica.** Para novas integrações, use exclusivamente [NOUS Design System main](https://github.com/felipeolimadev/Design-System-NOUS/tree/main). Os exemplos abaixo preservam o histórico, não constituem instruções atuais.
+
 # NOUS Components
 
 Biblioteca independente de componentes Jetpack Compose extraída fielmente do `designsystem` do NOUSReadItLater no SHA `be60a63c02a41c203dfbe71cbfd32c662353320f` (branch `liquid-glass`).

@@ -1,3 +1,5 @@
+> **Registro histórico da biblioteca legada.** Não executar como plano de migração vigente; consulte o AGENTS.md e o Design System oficial.
+
 # Prompt de migração — NOUSReadItLater passa a usar o módulo :designsystem externo
 
 Este documento é o handoff para o agente responsável pelo NOUSReadItLater substituir a geração interna dos componentes (módulo `designsystem/` do app de origem) pelo consumo da biblioteca externa `NOUS-Components`.

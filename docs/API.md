@@ -1,3 +1,5 @@
+> **Registro histórico da biblioteca legada.** Não executar como plano de migração vigente; consulte o AGENTS.md e o Design System oficial.
+
 # Referência de API
 
 O pacote público é `com.felipeserver.nous.designsystem`.
