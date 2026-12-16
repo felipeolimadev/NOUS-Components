@@ -11,7 +11,7 @@ O destino é a fonte de manutenção da biblioteca extraída, com código, docum
 | Módulo | Responsabilidade |
 |--------|------------------|
 | `:designsystem` | API pública `com.felipeserver.nous.designsystem` — tema, cores, barras flutuantes e componentes de conteúdo, com vidro configurável por `NousGlassHost`. |
-| `:sample` | App independente que usa **somente a API pública**. Demonstra as barras sobre conteúdo rolável e os exemplos de vidro dos demais componentes. |
+| `:sample` | Removido da main; histórico Git preservado. Use o catálogo oficial Artefact. |
 
 ## Componentes públicos
 
@@ -153,7 +153,7 @@ NousTheme(glass = NousGlassStyle()) {
 }
 ```
 
-Use `NousGlassOverride(enabled = false)` para for?ar a superf?cie s?lida ou `enabled = true` para ativar vidro em um componente opaco por padr?o. Android 12, aus?ncia de host, previews e `LocalReduceTransparency` usam a superf?cie opaca. Em fonte ampliada, mantenha os r?tulos leg?veis e verifique a rolagem do menu em uma janela de altura reduzida. Veja o exemplo compil?vel em `:sample`.
+Use `NousGlassOverride(enabled = false)` para for?ar a superf?cie s?lida ou `enabled = true` para ativar vidro em um componente opaco por padr?o. Android 12, aus?ncia de host, previews e `LocalReduceTransparency` usam a superf?cie opaca. Em fonte ampliada, mantenha os r?tulos leg?veis e verifique a rolagem do menu em uma janela de altura reduzida. Consulte o sample histórico no Git.
 
 ### 8. NousToolbarActionGroup
 
@@ -290,7 +290,7 @@ O consumidor não precisa adicionar o Glísimo separadamente; ele é fornecido t
 Sempre que um componente for adicionado, alterado ou removido em `:designsystem`:
 
 1. Adicione o componente em `:designsystem` preservando o namespace `com.felipeserver.nous.designsystem`.
-2. Crie um fixture independente em `:sample` usando somente a API pública.
+2. Histórico: o fixture independente era mantido em `:sample`; não recriar o módulo legado.
 3. Documente tokens e casos claro/escuro, selecionado/repouso, fonte ampliada e redução de transparência quando aplicável.
 4. Atualize este README com o componente e como usá-lo.
 5. Atualize a [wiki do GitHub](https://github.com/felipeolimadev/NOUS-Components/wiki) catalogando o componente e seu uso.
